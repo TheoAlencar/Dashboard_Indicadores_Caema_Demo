@@ -18,6 +18,26 @@ Painel interativo para acompanhar as metas de cinco setores da CAEMA (Companhia 
 - Painel Geral comparando as 10 regionais lado a lado
 - Layout adaptado para computador, tablet e celular
 
+## O fluxo completo
+
+No sistema real, o painel é a última etapa de um processo automatizado:
+
+```mermaid
+flowchart LR
+    A[Dados dos setores] --> B[n8n<br/>calcula os indicadores]
+    B --> C[Google Sheets<br/>guarda os resultados]
+    C --> D[pandas<br/>lê, valida e padroniza]
+    D --> E[Streamlit + Plotly<br/>mostra o painel]
+```
+
+1. **Automação:** o n8n calcula os indicadores e grava os resultados no Google Sheets.
+2. **Leitura:** o painel lê as planilhas com pandas e padroniza os dados dos setores.
+3. **Visualização:** os cartões e gráficos comparam o Realizado com o Previsto. O painel guarda os
+   dados por 10 minutos e depois lê de novo, então acompanha as atualizações da planilha.
+
+**Nesta demonstração**, a automação não está incluída: as etapas do n8n e do Google Sheets são
+substituídas pelas planilhas fictícias da pasta `dados/`. A leitura e a visualização seguem a mesma ideia.
+
 ## Como rodar
 
 ```bash
