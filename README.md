@@ -40,12 +40,13 @@ flowchart LR
 
 ![Fluxo de automação no n8n](fluxo_n8n.png)
 
-*Exemplo de um dos fluxos. Os nomes dos setores e as anotações foram alterados para não expor
+*Exemplo de como funciona: este é o fluxo que atualiza **um** dos setores. Os blocos de "Área A" a
+"Área H" são as áreas desse setor. Os nomes e as anotações foram alterados para não expor
 informações internas.*
 
 1. **Início:** roda sozinho todo dia útil, às 8h.
 2. **Leitura:** cria uma cópia temporária da planilha de origem, lê os dados e apaga a cópia.
-3. **Mapeamento:** separa as abas e aplica a cada setor o seu próprio mapa de células.
+3. **Mapeamento:** separa as abas e aplica a cada área o seu próprio mapa de células.
 4. **Trava de segurança:** compara os meses anteriores com o que já está salvo. Se o histórico
    mudou, a gravação é barrada.
 5. **Resultado:** grava os valores novos, barra a aba ou encerra quando não há nada novo.
