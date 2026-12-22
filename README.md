@@ -30,10 +30,25 @@ flowchart LR
     D --> E[Streamlit + Plotly<br/>mostra o painel]
 ```
 
-1. **Automação:** o n8n calcula os indicadores e grava os resultados no Google Sheets.
+1. **Automação:** o n8n lê as planilhas dos setores, calcula os indicadores e grava os resultados
+   no Google Sheets.
 2. **Leitura:** o painel lê as planilhas com pandas e padroniza os dados dos setores.
 3. **Visualização:** os cartões e gráficos comparam o Realizado com o Previsto. O painel guarda os
    dados por 10 minutos e depois lê de novo, então acompanha as atualizações da planilha.
+
+### A automação no n8n
+
+![Fluxo de automação no n8n](fluxo_n8n.png)
+
+*Exemplo de um dos fluxos. Os nomes dos setores e as anotações foram alterados para não expor
+informações internas.*
+
+1. **Início:** roda sozinho todo dia útil, às 8h.
+2. **Leitura:** cria uma cópia temporária da planilha de origem, lê os dados e apaga a cópia.
+3. **Mapeamento:** separa as abas e aplica a cada setor o seu próprio mapa de células.
+4. **Trava de segurança:** compara os meses anteriores com o que já está salvo. Se o histórico
+   mudou, a gravação é barrada.
+5. **Resultado:** grava os valores novos, barra a aba ou encerra quando não há nada novo.
 
 **Nesta demonstração**, a automação não está incluída: as etapas do n8n e do Google Sheets são
 substituídas pelas planilhas fictícias da pasta `dados/`. A leitura e a visualização seguem a mesma ideia.
