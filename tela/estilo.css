@@ -1,0 +1,317 @@
+/* estilo.css — o visual do painel.
+   CORES e FONTE: vêm do tema.py (o app.py escreve as variáveis --fundo, --borda, --verde-texto...
+   antes deste arquivo). Aqui use sempre var(--nome), nunca a cor escrita à mão. */
+
+/* Escala de tamanhos de letra (use estes em vez de escrever px/rem soltos) */
+:root {
+    --fs-mini: 10px;      /* etiquetas (sigla da área), textos de apoio no notebook */
+    --fs-pequeno: 11px;   /* título do cartão, "Meta: X", nomes no Painel Geral, datas */
+    --fs-normal: 12px;    /* rótulo do filtro (Mês, Regional) e botões de página */
+    --fs-valor: clamp(18px, 1.9vw, 30px);   /* número grande do cartão */
+}
+
+/* Fonte: Montserrat em TODO o painel, inclusive filtros, botões, avisos e legendas
+   (antes só os cartões e títulos usavam). Os ícones ficam de fora: eles são uma fonte própria. */
+body :is(p, span, div, label, input, button, li, small, h1, h2, h3):not([data-testid="stIconMaterial"]):not(.cartao-icone) {
+    font-family: var(--fonte);
+}
+
+/* Fundo: degradê azul */
+.stApp {
+    background: radial-gradient(ellipse at 15% 0%, #0b4f7d 0%, transparent 55%),
+        linear-gradient(165deg, #063455 0%, #021527 55%, #06385c 100%) fixed;
+    min-height: 100vh;
+}
+[data-testid="stAppViewContainer"] { background: transparent; }
+[data-testid="stHeader"] { background: transparent; }
+/* A barra de cima do Streamlit é transparente mas ocupa os primeiros 60px da tela: sem isto ela
+   "rouba" o clique do topo dos cartões da 1ª linha e do filtro de Mês. Ela deixa o clique passar;
+   só os botões dela (Deploy, ⋮) continuam clicáveis. */
+[data-testid="stHeader"], [data-testid="stHeader"] * { pointer-events: none; }
+[data-testid="stHeader"] :is(button, a) { pointer-events: auto; }
+/* Usa a largura toda da tela (antes tinha limite de 1500px e sobrava espaço nas laterais) */
+.block-container {
+    padding: 1.2rem 2.5rem 1rem; max-width: none;
+}
+
+/* Título da esquerda: "Comercial / Monitoramento de metas" */
+.titulo-de { color: var(--branco); font-weight: 700; font-size: 2.2rem; line-height: 1; margin-top: .6rem; }
+.titulo-sub { color: var(--branco); font-weight: 300; font-size: clamp(.8rem, 1.25vw, 1.15rem); line-height: 1.25; }
+/* Link "2026 · trocar ano" logo abaixo do título (volta ao lobby) */
+.st-key-caixa_ano { margin-top: .8rem; }
+.st-key-caixa_ano [data-testid="stPageLink"] a {
+    width: fit-content; padding: 4px 12px; border-radius: 10px; border: 1px solid var(--borda);
+    background: linear-gradient(180deg, rgba(0, 71, 83, .27), rgba(9, 127, 147, .27));
+}
+.st-key-caixa_ano [data-testid="stPageLink"] a:hover { border-color: var(--destaque); }
+.st-key-caixa_ano [data-testid="stPageLink"] a p { color: var(--branco); font-size: var(--fs-normal); }
+.st-key-caixa_ano [data-testid="stIconMaterial"] { color: var(--amarelo); }
+
+/* ---------- Lobby (tela inicial: um cartão por ano) ---------- */
+.st-key-lobby { max-width: 900px; margin: 10vh auto 0; }
+.lobby-titulo { color: var(--branco); font-weight: 700; font-size: 2.4rem; text-align: center; }
+.lobby-sub {
+    color: var(--texto-suave); font-weight: 300; font-size: 1.1rem; text-align: center;
+    margin-bottom: 1.4rem;
+}
+.cartao.cartao-ano { height: 240px; padding: 18px 22px; margin-bottom: 0; }
+.cartao-ano .cartao-titulo { font-size: var(--fs-normal); color: var(--texto-suave); }
+.ano-numero {
+    color: var(--branco); font-size: clamp(48px, 6vw, 76px); font-weight: 700; line-height: 1;
+    margin-top: auto;
+}
+.ano-texto { color: var(--verde-meta); font-size: 13px; font-weight: 300; margin-top: 6px; }
+.ano-setores { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; min-height: 18px; }
+.ano-setor {
+    display: inline-flex; align-items: center; gap: 4px;
+    color: var(--texto-claro); font-size: var(--fs-normal); font-weight: 600;
+}
+.ano-setor .cartao-icone { font-size: 16px; }
+
+/* Barra de setores (à esquerda): pílula escura com os ícones (#3E3E61 -> #2E2E48) */
+.st-key-barra {
+    margin-top: 1.6rem; padding: 40px 4px; gap: 22px; min-height: 330px; justify-content: center;
+    border-radius: 14px; border: 1px solid var(--borda-barra);
+    background: linear-gradient(180deg, rgba(62, 62, 97, .85), rgba(46, 46, 72, .85));
+    align-items: center;
+}
+.st-key-barra [data-testid="stPageLink"] a {
+    justify-content: center; padding: 6px 4px; border-radius: 10px; background: transparent;
+}
+.st-key-barra [data-testid="stPageLink"] a:hover { background: rgba(255, 255, 255, .08); }
+/* esconde o nome do setor (aparece só ao passar o mouse), deixa só o ícone */
+.st-key-barra [data-testid="stPageLink"] a p { display: none; }
+.st-key-barra [data-testid="stPageLink"] a [data-testid="stIconMaterial"] {
+    color: var(--texto-suave); font-size: 22px; margin: 0;
+}
+/* setor atual: ícone amarelo sobre um quadradinho mais claro */
+.st-key-link_ativo [data-testid="stPageLink"] a { background: rgba(255, 255, 255, .12); }
+.st-key-link_ativo [data-testid="stPageLink"] a [data-testid="stIconMaterial"] { color: var(--amarelo); }
+
+/* Ícone grande do setor, com brilho azul */
+.ilustracao { display: flex; justify-content: center; margin-top: 6rem; }
+.ilustracao .cartao-icone {
+    font-size: clamp(70px, 8vw, 130px); color: #4f9fd0;
+    text-shadow: 0 0 30px rgba(62, 197, 255, .55);
+}
+
+/* Cartão: vidro esverdeado com borda azul (gradiente #004753 -> #097F93, 27%) */
+.cartao {
+    height: 130px; padding: 10px 14px; box-sizing: border-box; margin-bottom: 16px;
+    border-radius: 16px; border: 1px solid var(--borda);
+    background: linear-gradient(180deg, rgba(0, 71, 83, .27), rgba(9, 127, 147, .27));
+    backdrop-filter: blur(5px);
+    display: flex; flex-direction: column; overflow: hidden;
+}
+.cartao-topo { display: flex; justify-content: space-between; gap: 6px; align-items: flex-start; }
+.cartao-titulo { color: var(--branco); font-size: var(--fs-pequeno); font-weight: 600; line-height: 1.2; }
+.cartao-icone {
+    font-family: 'Material Symbols Rounded'; font-size: 18px; line-height: 1;
+    color: var(--amarelo); flex-shrink: 0;
+}
+.cartao-valor {
+    color: var(--branco); font-size: var(--fs-valor); font-weight: 400;
+    line-height: 1.15; margin-top: auto; white-space: nowrap;
+}
+.cartao-meta { color: var(--verde-meta); font-size: var(--fs-pequeno); font-weight: 300; min-height: 14px; }
+/* Rodapé do cartão: "Meta: X" à esquerda e a sigla do responsável à direita */
+.cartao-rodape { display: flex; justify-content: space-between; align-items: flex-end; gap: 6px; }
+.cartao-responsavel {
+    flex-shrink: 0; padding: 1px 7px; border-radius: 999px;
+    border: 1px solid rgba(62, 197, 255, .55); background: rgba(62, 197, 255, .12);
+    color: var(--texto-claro); font-size: var(--fs-mini); font-weight: 600; letter-spacing: .04em;
+}
+
+/* Caixa do mês (com os botões de página): mesma caixa de vidro dos cartões */
+.st-key-caixa_mes {
+    height: 130px !important; box-sizing: border-box; flex: 0 0 auto !important; gap: 8px;
+    border-radius: 16px; border: 1px solid var(--borda); padding: 6px 10px 10px;
+    background: linear-gradient(180deg, rgba(0, 71, 83, .27), rgba(9, 127, 147, .27));
+}
+.st-key-caixa_mes label p { color: var(--branco); font-size: var(--fs-normal); }
+/* botões "Página 1 | Página 2" pequenos */
+.st-key-caixa_mes [data-testid="stButtonGroup"] button {
+    min-height: 28px; padding: 2px 12px; font-size: var(--fs-normal);
+}
+
+/* Grade de cartões: todas as células numa fileira só, que quebra linha.
+   grade_4 = 4 por linha (página 1)   grade_5 = 5 por linha (página 2)
+   O "- .75rem" / "- .8rem" desconta o espaço de 1rem entre as colunas. */
+[class*="st-key-grade_"] [data-testid="stHorizontalBlock"] { flex-wrap: wrap; row-gap: 14px; }
+/* "1 1": se a última linha tiver menos células, elas esticam e não sobra buraco */
+.st-key-grade_3 [data-testid="stColumn"] {
+    flex: 1 1 calc(33.333% - .67rem) !important; width: auto !important; min-width: 0 !important;
+}
+.st-key-grade_4 [data-testid="stColumn"] {
+    flex: 1 1 calc(25% - .75rem) !important; width: auto !important; min-width: 0 !important;
+}
+.st-key-grade_5 [data-testid="stColumn"] {
+    flex: 1 1 calc(20% - .8rem) !important; width: auto !important; min-width: 0 !important;
+}
+/* Colunas DENTRO da caixa de filtros (Mês | Regional): ficam lado a lado, sem as regras
+   da grade de cartões (o seletor tem 3 "níveis" de classe para ganhar das regras de cima) */
+.st-key-caixa_mes [data-testid="stHorizontalBlock"] { flex-wrap: nowrap !important; }
+.st-key-caixa_mes [data-testid="stHorizontalBlock"] [data-testid="stColumn"] {
+    flex: 1 1 0 !important; min-width: 0 !important;
+}
+
+/* Cartão clicável: o botão fica invisível, esticado por cima do cartão */
+[class*="st-key-cartao_"] { position: relative; gap: 0; }
+/* inset: 0 = cobre o cartão inteiro (antes "0 0 16px 0" deixava os 16px de baixo sem clique).
+   width/height 100%: o Streamlit dá ao botão a largura do texto dele; sem isto o lado direito
+   dos cartões de título curto não clicava. */
+[class*="st-key-clique_"] {
+    position: absolute; inset: 0; z-index: 2; width: 100% !important; height: 100% !important;
+}
+/* o stButton (a "caixa" do botão) também precisa esticar, senão só os 40px de cima clicam */
+[class*="st-key-clique_"] [data-testid="stButton"] { width: 100% !important; height: 100% !important; }
+[class*="st-key-clique_"] button {
+    width: 100% !important; height: 100% !important; opacity: 0; cursor: pointer;
+}
+[class*="st-key-cartao_"]:hover .cartao { border-color: var(--destaque); }
+.cartao.ativo { border: 1px solid var(--destaque); box-shadow: 0 0 12px rgba(62, 197, 255, .35); }
+
+/* Painel grande onde fica o gráfico (gradiente #004753 -> #094751, 51%) */
+.st-key-painel_grafico {
+    margin-top: 6px; padding: 6px 10px; border-radius: 20px; border: 1px solid var(--borda);
+    background: linear-gradient(180deg, rgba(0, 71, 83, .51), rgba(9, 71, 81, .51));
+    backdrop-filter: blur(14px);
+}
+
+/* ---------- Painel Geral ---------- */
+/* Setas: ▲ verde = bateu a meta, ▼ vermelha = não bateu, -- cinza = sem dado */
+.seta { font-size: .75em; margin-left: 4px; }
+.seta.verde { color: var(--verde-texto); }
+.seta.vermelha { color: var(--vermelho-texto); } 
+.seta.neutra { color: var(--texto-suave); }
+
+/* Nome, valor e meta de um indicador dentro do Painel Geral */
+.bloco-nome { color: var(--texto-suave); font-size: var(--fs-pequeno); font-weight: 600; line-height: 1.2; }
+.bloco-valor { color: var(--branco); white-space: nowrap; }
+.bloco-meta { color: var(--verde-meta); font-size: var(--fs-pequeno); font-weight: 300; }
+
+/* Cartões de resumo (Geral) na linha de cima */
+.bloco-resumo { display: flex; flex-direction: column; flex: 1; }
+.bloco-resumo .bloco-nome { color: var(--branco); font-size: var(--fs-pequeno); }
+.bloco-resumo .bloco-valor { font-size: var(--fs-valor); margin-top: auto; line-height: 1.15; }
+.cartao.resumo .cartao-responsavel { align-self: flex-end; margin-top: -16px; }
+
+/* Grade das regionais: 5 por linha */
+.grade-regionais {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 4px;
+    font-family: var(--fonte);
+}
+.regional {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    padding: 14px 13px; min-height: clamp(170px, 27vh, 280px);   /* cresce em tela alta */
+    border-radius: 16px; border: 1px solid var(--borda);
+    background: linear-gradient(180deg, rgba(0, 71, 83, .27), rgba(9, 127, 147, .27));
+    backdrop-filter: blur(5px);
+}
+.regional-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.regional-nome { color: var(--branco); font-size: .95rem; font-weight: 700; white-space: nowrap; }
+.regional-data { color: var(--texto-apagado); font-size: var(--fs-pequeno); }
+.bloco-perdas { display: flex; flex-direction: column; }
+.bloco-perdas .bloco-valor { font-size: clamp(18px, 1.45vw, 30px); line-height: 1.15; }
+/* Parte de baixo: Energia | OS, separados por uma linha fina */
+.regional-baixo {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 8px;
+}
+.bloco-metade { display: flex; flex-direction: column; padding-right: 6px; min-width: 0; }
+.bloco-metade + .bloco-metade { border-left: 1px solid rgba(255, 255, 255, .18); padding-left: 8px; }
+.bloco-metade .bloco-valor { font-size: clamp(15px, 1.1vw, 20px); line-height: 1.3; }
+
+/* Rodapé: empresa e aviso de dados fictícios (amarelo, para ninguém deixar de ver) */
+.rodape { color: var(--amarelo); font-size: var(--fs-normal); text-align: right; margin-top: 10px; }
+
+/* ---------- Ajustes finos ---------- */
+/* Botões de página: sempre numa linha só, dentro da caixa de filtros */
+.st-key-caixa_mes [role="radiogroup"] { flex-wrap: nowrap !important; }
+.st-key-caixa_mes [role="radiogroup"] button { padding: 2px 9px !important; }
+.st-key-caixa_mes [role="radiogroup"] button p { font-size: var(--fs-pequeno); white-space: nowrap; }
+/* Com 5 células por linha, a caixa de filtros fica mais larga que os cartões */
+.st-key-grade_5 [data-testid="stColumn"]:has(.st-key-caixa_mes) { flex: 0 0 268px !important; }
+.st-key-grade_5 > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:not(:has(.st-key-caixa_mes)) {
+    flex: 1 1 0 !important;
+}
+.st-key-caixa_mes [data-testid="stSelectbox"] * { font-size: 13px; }
+.st-key-caixa_mes [data-testid="stHorizontalBlock"] [data-testid="stColumn"]:nth-child(2) { flex-grow: 1.7 !important; }
+/* Ícones da barra de setores centralizados */
+.st-key-barra [data-testid="stVerticalBlock"] { align-items: center; }
+/* Painel Geral: nomes curtos cabem em meia caixa */
+.bloco-metade .bloco-nome { font-size: var(--fs-mini); font-weight: 400; }
+
+/* =====================================================================
+   TELAS MENORES (responsivo)
+   "@media (max-width: X)" = as regras de dentro só valem se a tela tiver até X pixels de largura.
+   ===================================================================== */
+
+/* --- Notebook pequeno (até 1280px): letras dos cartões um pouco menores --- */
+@media (max-width: 1280px) {
+    .cartao { padding: 9px 11px; }
+    .cartao-titulo { font-size: var(--fs-mini); }
+    .cartao-meta { font-size: var(--fs-mini); }
+}
+
+/* --- Tablet (até 1100px) --- */
+@media (max-width: 1100px) {
+    /* A coluna da esquerda vira uma faixa no topo, ocupando a largura toda */
+    [data-testid="stHorizontalBlock"]:has(.st-key-lateral) { flex-wrap: wrap; }
+    [data-testid="stHorizontalBlock"]:has(.st-key-lateral) > [data-testid="stColumn"] {
+        flex: 1 1 100% !important; width: 100% !important; min-width: 100% !important;
+    }
+    /* Faixa do topo: título à esquerda e barra de setores deitada ao lado */
+    .st-key-lateral { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .st-key-lateral > div { width: auto !important; flex: 0 0 auto !important; }
+    .st-key-lateral [data-testid="stHorizontalBlock"] { flex-wrap: nowrap; }
+    .st-key-lateral [data-testid="stColumn"]:has(.ilustracao) { display: none; }
+    .st-key-lateral [data-testid="stColumn"]:has(.st-key-barra) {
+        flex: 0 0 auto !important; width: auto !important; min-width: 0 !important;
+    }
+    .st-key-barra {
+        flex-direction: row; min-height: 0; margin-top: 0; padding: 6px 12px; gap: 4px;
+    }
+    .titulo-de { margin-top: 0; }
+    .st-key-caixa_ano { margin-top: 0; }
+    .titulo-sub br { display: none; }   /* "Monitoramento de metas" numa linha só */
+
+    /* Cartões: 2 por linha; a caixa do mês ocupa a linha toda, em cima */
+    [class*="st-key-grade_"] [data-testid="stColumn"] {
+        flex: 1 1 calc(50% - .5rem) !important;
+    }
+    [class*="st-key-grade_"] [data-testid="stColumn"]:has(.st-key-caixa_mes) {
+        flex-basis: 100% !important;
+    }
+
+    .st-key-grade_5 [data-testid="stColumn"]:has(.st-key-caixa_mes) { flex: 1 1 100% !important; }
+    .st-key-grade_5 > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:not(:has(.st-key-caixa_mes)) {
+        flex: 1 1 calc(50% - .5rem) !important;
+    }
+
+    /* Cartões podem crescer se o texto não couber */
+    .cartao { height: auto !important; min-height: 122px; }
+    .st-key-caixa_mes { height: auto !important; }
+    .cartao-valor { font-size: 26px; }
+
+    /* Painel Geral: 2 regionais por linha */
+    .grade-regionais { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* --- Celular (até 640px): 1 cartão por linha --- */
+@media (max-width: 640px) {
+    .st-key-grade_5 > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:not(:has(.st-key-caixa_mes)) {
+        flex: 1 1 100% !important;
+    }
+    [class*="st-key-grade_"] [data-testid="stColumn"] { flex-basis: 100% !important; }
+    .block-container { padding: 1rem 1rem; }   /* margem menor nas laterais do celular */
+    .cartao { min-height: 0; }
+    .cartao-valor { margin-top: 8px; }
+    .titulo-de { font-size: 1.8rem; }
+    .rodape { text-align: center; }
+    .grade-regionais { grid-template-columns: 1fr; }   /* 1 regional por linha */
+    /* o gráfico não encolhe: rola para o lado, para os números não se sobreporem */
+    .st-key-painel_grafico { overflow-x: auto; }
+    .st-key-painel_grafico [data-testid="stElementContainer"],
+    .st-key-painel_grafico [data-testid="stPlotlyChart"] { min-width: 820px; }
+}

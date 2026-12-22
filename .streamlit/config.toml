@@ -1,0 +1,10 @@
+# Tema escuro azul do painel
+[theme]
+base = "dark"
+primaryColor = "#3EC5FF"
+backgroundColor = "#05273E"
+secondaryBackgroundColor = "#0B3A5A"
+textColor = "#FFFFFF"
+
+[client]
+toolbarMode = "minimal"
